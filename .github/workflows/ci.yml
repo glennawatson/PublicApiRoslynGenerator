@@ -19,11 +19,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
     - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@main
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       with:
         minver-tag-prefix: ''
         minver-minimum-major-minor: '1.0'
@@ -34,11 +34,11 @@ jobs:
     - name: Restore Roslyn slots
       uses: ./.github/actions/restore-roslyn-slots
     - name: Build
-      uses: glennawatson/actions-common/.github/actions/dotnet-build@main
+      uses: glennawatson/actions-common/.github/actions/dotnet-build@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
         create-packages: 'false'
     - name: Test
-      uses: glennawatson/actions-common/.github/actions/dotnet-test@main
+      uses: glennawatson/actions-common/.github/actions/dotnet-test@ead59b84e2a4a83b6d1c94d1a8f4985bca437f95 # main
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
