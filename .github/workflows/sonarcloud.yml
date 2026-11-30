@@ -27,6 +27,7 @@ jobs:
       id: environment
       uses: glennawatson/actions-common/.github/actions/dotnet-environment@e793ab9257b1b034ed5cb9695609338317ea1221 # main
     - name: SonarCloud begin
+      id: sonar-begin
       uses: glennawatson/actions-common/.github/actions/sonarcloud@e793ab9257b1b034ed5cb9695609338317ea1221 # main
       with:
         extra-begin-args: >-
@@ -55,7 +56,7 @@ jobs:
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
     - name: SonarCloud end
-      if: always()
+      if: ${{ !cancelled() && steps.sonar-begin.outcome == 'success' }}
       uses: glennawatson/actions-common/.github/actions/sonarcloud@e793ab9257b1b034ed5cb9695609338317ea1221 # main
       with:
         extra-begin-args: >-
