@@ -25,10 +25,10 @@ jobs:
         fetch-depth: 0
     - name: Setup .NET Environment
       id: environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
     - name: SonarCloud begin
       id: sonar-begin
-      uses: glennawatson/actions-common/.github/actions/sonarcloud@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+      uses: glennawatson/actions-common/.github/actions/sonarcloud@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
       with:
         extra-begin-args: >-
           /d:sonar.issue.ignore.multicriteria=nullForgiving,nullChecks
@@ -48,16 +48,16 @@ jobs:
     - name: Restore Roslyn slots
       uses: ./.github/actions/restore-roslyn-slots
     - name: Build
-      uses: glennawatson/actions-common/.github/actions/dotnet-build@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-build@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
     - name: Test
-      uses: glennawatson/actions-common/.github/actions/dotnet-test@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-test@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
     - name: SonarCloud end
       if: ${{ !cancelled() && steps.sonar-begin.outcome == 'success' }}
-      uses: glennawatson/actions-common/.github/actions/sonarcloud@e793ab9257b1b034ed5cb9695609338317ea1221 # main
+      uses: glennawatson/actions-common/.github/actions/sonarcloud@927f58aac5ffe9096108af8d10e48572c6dfc8f7 # main
       with:
         extra-begin-args: >-
           /d:sonar.issue.ignore.multicriteria=nullForgiving,nullChecks
