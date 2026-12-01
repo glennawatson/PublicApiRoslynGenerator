@@ -27,7 +27,7 @@ jobs:
       with:
         fetch-depth: 0
     - name: Setup .NET Environment
-      uses: glennawatson/actions-common/.github/actions/dotnet-environment@2125e79bf09dea49223118573fb75c24ea63a507 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-environment@804f9721db60cf942baca54589e93202bcf2ab1c # main
     - name: Initialize CodeQL
       uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       with:
@@ -37,7 +37,7 @@ jobs:
     - name: Restore Roslyn slots
       uses: ./.github/actions/restore-roslyn-slots
     - name: Build
-      uses: glennawatson/actions-common/.github/actions/dotnet-build@2125e79bf09dea49223118573fb75c24ea63a507 # main
+      uses: glennawatson/actions-common/.github/actions/dotnet-build@804f9721db60cf942baca54589e93202bcf2ab1c # main
       with:
         solution-file: PublicApiSharp.Analyzers.slnx
     - name: Perform CodeQL Analysis
