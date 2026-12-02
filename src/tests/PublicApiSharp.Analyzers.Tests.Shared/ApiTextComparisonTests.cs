@@ -157,7 +157,7 @@ public class ApiTextComparisonTests
     /// <param name="count">The diagnostic count implied by the full comparison.</param>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    [Arguments($"﻿{Baseline}", false, 0)]
+    [Arguments($"\uFEFF{Baseline}", false, 0)]
     [Arguments("public static class C\r\n{\n    public const int A = 1;\r\n    public const int B = 2;\n}", true, 0)]
     [Arguments("public static class C\r{\r    public const int A = 1;\r    public const int B = 2;\r}", false, 0)]
     [Arguments("\tpublic static class C \t\n{\t\n\tpublic const int A = 1; \t\n\tpublic const int B = 2;\t\n}\t", true, 0)]

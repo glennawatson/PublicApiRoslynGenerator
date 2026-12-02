@@ -286,7 +286,7 @@ public class UpdatePublicApiBaselineCodeFixTests
     public async Task CodeFixWritesCanonicalSurfaceOverBaselineWhitespaceAsync(string whitespace)
     {
         const string Source = "public static class C { public const int Value = 1; }";
-        var baseline = $"﻿{ApiSurfaceTestHost.Render(Source).Replace("\n", whitespace, StringComparison.Ordinal).TrimEnd()}";
+        var baseline = $"\uFEFF{ApiSurfaceTestHost.Render(Source).Replace("\n", whitespace, StringComparison.Ordinal).TrimEnd()}";
         await AssertRenderedRoundTripAsync(Source, baseline);
     }
 
