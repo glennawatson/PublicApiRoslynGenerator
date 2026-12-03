@@ -1,0 +1,19 @@
+<Project>
+
+  <!-- The package project builds the analyzer and code-fix projects once per Roslyn slot, each with its own obj
+       folder (see Directory.Build.props). A solution restore only restores the default slot, so restore every slot
+       here. Keep the slots in sync with RoslynSlots in the package project. A restore run from inside a build needs
+       its own evaluation, which the unique MSBuildRestoreSessionId gives it. -->
+  <ItemGroup>
+    <_RoslynSlotProject Include="PublicApiSharp.Analyzers/PublicApiSharp.Analyzers.csproj" />
+    <_RoslynSlotProject Include="PublicApiSharp.Analyzers.CodeFixes/PublicApiSharp.Analyzers.CodeFixes.csproj" />
+    <_RoslynSlot Include="roslyn4.8;roslyn4.14;roslyn5.3;roslyn5.6" />
+  </ItemGroup>
+
+  <Target Name="RestoreRoslynSlots" AfterTargets="Restore">
+    <MSBuild Projects="@(_RoslynSlotProject)"
+             Targets="Restore"
+             Properties="RoslynVersion=%(_RoslynSlot.Identity);Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+  </Target>
+
+</Project>
